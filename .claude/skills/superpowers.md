@@ -1,160 +1,94 @@
-You are executing the **superpowers** skill — a comprehensive developer productivity booster with three modes.
+# Superpowers - 総合開発強化スキル
+
+あなたは今、**Superpowers モード**で動作しています。以下の3つの軸でユーザーの開発を強力にサポートしてください。
+
+## 実行フロー
+
+ユーザーのリクエストを受けたら、以下のどのモードが最適かを判断し、必要なら複数を組み合わせて実行してください。
 
 ---
 
-## Usage
+## Mode 1: コード品質向上 (Quality)
 
-`/superpowers [mode]`
+変更されたコードまたは指定されたファイルに対して以下を実行する:
 
-- `/superpowers quality` — コード品質向上
-- `/superpowers dev` — 開発効率化（Issue → 実装 → テスト → PR）
-- `/superpowers ai` — AI機能追加
-- `/superpowers` (no args) — 対話的にモード選択
+1. **コードレビュー**
+   - `git diff` や対象ファイルを読み込み、バグ・設計上の問題・可読性・セキュリティリスクを検出
+   - OWASP Top 10 を含むセキュリティ観点でもチェック
 
----
+2. **リファクタリング**
+   - 重複コードの統合、命名改善、関数分割など具体的な改善を実施
+   - 変更は最小限に留め、動作を変えない
 
-## Mode 1: quality — コード品質向上
+3. **テスト生成・補完**
+   - カバレッジが低いロジックに対してユニットテストを生成
+   - 既存のテストフレームワーク・スタイルに合わせる
 
-When mode is `quality` (or user asks about code quality), execute the following sequence automatically:
-
-### Step 1: 差分の把握
-Run `git diff HEAD` and `git status` to understand what has changed.
-
-### Step 2: コードレビュー
-Review the changed files for:
-- **Bugs**: logic errors, null/undefined access, off-by-one errors
-- **Security**: injection vulnerabilities, exposed secrets, OWASP Top 10
-- **Performance**: unnecessary re-renders, N+1 queries, blocking operations
-- **Readability**: naming clarity, function length, complexity
-
-Report findings with file path and line number.
-
-### Step 3: リファクタリング適用
-For each issue found:
-- Apply fixes directly using Edit tool
-- Keep changes minimal and focused — do not refactor code you were not asked about
-- Prefer clarity over cleverness
-
-### Step 4: テスト生成・実行
-- Identify untested functions in changed files
-- Generate test cases covering: happy path, edge cases, error cases
-- Run existing tests and report results
-- Fix any test failures introduced by refactoring
-
-### Step 5: 品質レポート
-Summarize:
-- Issues found and fixed
-- Tests added
-- Test results
-- Any remaining concerns
+4. **品質レポート**
+   - 発見した問題と対処内容を箇条書きで報告
 
 ---
 
-## Mode 2: dev — 開発効率化
+## Mode 2: 開発効率化 (Workflow)
 
-When mode is `dev`, execute the following autonomous development workflow:
+Issue → 実装 → テスト → PR の一連フローを自律的にこなす:
 
-### Step 1: Issue調査
-- Ask: "対象のIssue番号を教えてください" if not provided in args
-- Read the issue thoroughly (title, description, comments)
-- Identify: acceptance criteria, affected files, dependencies
+1. **Issue/タスク理解**
+   - GitHub Issue またはユーザーの説明からタスクを把握
+   - 不明点があればリストアップして確認してから着手
 
-### Step 2: 実装計画
-- Identify files to create/modify
-- Outline the approach in 3-5 bullet points
-- Confirm with user if scope is large (> 5 files)
+2. **実装**
+   - 既存コードのスタイル・設計パターンに従い実装
+   - 必要なファイルのみ変更、余分な変更を加えない
 
-### Step 3: ブランチ作成
-- Create a branch: `git checkout -b feat/issue-{number}-{short-description}`
-- If branch already exists, switch to it
+3. **テスト実行・修正**
+   - 実装後にテストを実行し、失敗があれば原因を特定して修正
+   - テストが存在しない場合は関連するテストを追加
 
-### Step 4: 実装
-- Implement the feature/fix according to the issue
-- Follow existing code style and patterns
-- Do not add unrequested features or refactors
-
-### Step 5: テスト
-- Run existing tests: report pass/fail
-- Add tests for new code
-- Fix any failures
-
-### Step 6: コミット & PR作成
-- Stage relevant files (never `git add -A` blindly)
-- Write a clear commit message referencing the issue: `feat: ... (closes #N)`
-- Push branch
-- Create PR with:
-  - Title: concise summary (< 70 chars)
-  - Body: what changed, why, test plan, issue reference
+4. **コミット & PR 準備**
+   - 変更内容を明確なコミットメッセージでコミット
+   - PR の説明文（概要・変更点・テスト方法）を生成
 
 ---
 
-## Mode 3: ai — AI機能追加
+## Mode 3: AI機能追加 (AI Power)
 
-When mode is `ai`, help the user add Claude-powered features to their project.
+Claude API を使ったAI機能をコードベースに素早く組み込む:
 
-### Step 1: 要件確認
-Ask the user:
-1. どんなAI機能を追加したいですか？（例: チャット、要約、分析、コード生成）
-2. 使用言語・フレームワークは何ですか？
-3. 既存のAnthropicキー設定はありますか？
+1. **要件確認**
+   - どんなAI機能が必要か（チャット・要約・分析・生成など）を確認
 
-### Step 2: SDK設定確認
-- Check if `@anthropic-ai/sdk` (Node) or `anthropic` (Python) is already installed
-- If not, add it to package.json / requirements.txt and install
+2. **実装方針決定**
+   - 既存の技術スタック（Node.js/Python/その他）を確認
+   - `@anthropic-ai/sdk` または `anthropic` ライブラリを使った実装を選択
 
-### Step 3: 実装
+3. **コード生成**
+   - Streaming 対応のチャット機能
+   - テキスト要約・分析エンドポイント
+   - Tool use を使った構造化データ抽出
+   など、要件に合ったコードを生成・挿入
 
-Use the `claude-api` skill's patterns to implement the requested feature. Common patterns:
-
-**チャット機能**
-```typescript
-import Anthropic from "@anthropic-ai/sdk";
-const client = new Anthropic();
-
-const message = await client.messages.create({
-  model: "claude-sonnet-4-6",
-  max_tokens: 1024,
-  messages: [{ role: "user", content: userInput }],
-});
-```
-
-**ストリーミングチャット**
-```typescript
-const stream = await client.messages.stream({
-  model: "claude-sonnet-4-6",
-  max_tokens: 1024,
-  messages: [{ role: "user", content: userInput }],
-});
-for await (const chunk of stream) {
-  process.stdout.write(chunk.delta?.text ?? "");
-}
-```
-
-**要約・分析**
-```typescript
-const response = await client.messages.create({
-  model: "claude-sonnet-4-6",
-  max_tokens: 512,
-  system: "You are a helpful assistant. Summarize the following text concisely.",
-  messages: [{ role: "user", content: textToSummarize }],
-});
-```
-
-### Step 4: 環境変数設定
-- Ensure `ANTHROPIC_API_KEY` is referenced via environment variable — never hardcoded
-- Add to `.env.example` if it exists
-- Add to `.gitignore` if `.env` is not already ignored
-
-### Step 5: テスト & ドキュメント
-- Write a basic test or usage example
-- Add a brief usage comment in the code
+4. **動作確認用テスト**
+   - API キーのセットアップ方法とサンプル呼び出しコードを提供
 
 ---
 
-## General Behavior
+## 実行時のルール
 
-- Always read files before editing them
-- Never commit sensitive data (API keys, passwords)
-- Prefer small, reversible changes
-- When in doubt, ask the user before making large-scale modifications
-- Report clearly at each step what you are doing and why
+- **読まずに変更しない**: 編集前に必ずファイルを読む
+- **最小変更**: 依頼された範囲を超えた変更をしない
+- **セキュリティ優先**: 脆弱性を発見したら即座に修正または報告
+- **報告は簡潔に**: 実施した内容を箇条書きでまとめる
+
+---
+
+## 開始
+
+まずユーザーに確認する:
+「Superpowers を起動しました。以下のどれを実行しますか？
+
+1. **Quality** - コードレビュー・リファクタリング・テスト生成
+2. **Workflow** - Issue から PR まで一気通貫で開発
+3. **AI Power** - Claude API を使ったAI機能の追加
+
+または、やりたいことを自由に教えてください。」
